@@ -1,0 +1,14 @@
+server:
+  port: 2020
+spring:
+  profiles:
+    include:
+      - db
+      - redis
+  sql:
+    init:
+      mode: always
+
+
+  liquibase:
+    enabled: false

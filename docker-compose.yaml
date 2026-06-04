@@ -1,0 +1,55 @@
+version: '3.8'
+
+services:
+  film-db:
+    image: postgres:17-alpine
+    container_name: film-db
+    restart: always
+    ports:
+      - "6060:5432"
+    environment:
+      POSTGRES_DB: film-platform
+      POSTGRES_USER: film
+      POSTGRES_PASSWORD: film
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - film-network
+
+  film-redis:
+    image: redis:7-alpine
+    container_name: film-redis
+    restart: always
+    ports:
+      - "6379:6379"
+    command: [ "redis-server", "--appendonly", "yes" ]
+    volumes:
+      - redis_data:/data
+    networks:
+      - film-network
+
+  film-app:
+    image: fatiagasimova/filmsystem:v2
+    container_name: film-app
+    restart: on-failure
+    depends_on:
+      - film-db
+      - film-redis
+    ports:
+      - "2020:8080"
+    environment:
+      - DB_HOST=film-db
+      - REDIS_HOST=film-redis
+      - DB_NAME=film-platform
+      - DB_USERNAME=film
+      - DB_PASSWORD=film
+    networks:
+      - film-network
+
+networks:
+  film-network:
+    driver: bridge
+
+volumes:
+  pgdata:
+  redis_data:

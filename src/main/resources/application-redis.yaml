@@ -1,0 +1,11 @@
+spring:
+  data:
+    redis:
+      host: ${REDIS_HOST:film-redis}
+      port: 6379
+      timeout: 2s
+cache:
+  type: redis
+  redis:
+    time-to-live: 10m
+    cache-null-values: false

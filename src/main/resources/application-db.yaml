@@ -1,0 +1,9 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:film-db}:5432/${DB_NAME:film-platform}
+    username: ${DB_USERNAME:film}
+    password: ${DB_PASSWORD:film}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
